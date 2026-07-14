@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CareerMantra – Explore Colleges</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{font-family:'Inter',sans-serif;background:#0a0c10;color:#eef2f7;line-height:1.6}
+    .container{max-width:1200px;margin:0 auto;padding:0 24px}
+    a{text-decoration:none;color:inherit}
+    .btn-primary{background:#f5b042;border:none;padding:14px 36px;border-radius:60px;font-weight:600;font-size:1rem;color:#0a0c10;cursor:pointer;transition:all .3s;display:inline-block}
+    .btn-primary:hover{background:#e09e32;transform:scale(1.02);box-shadow:0 8px 30px rgba(245,176,66,0.3)}
+    .btn-outline{background:transparent;border:1.5px solid #f5b042;padding:12px 34px;border-radius:60px;font-weight:600;color:#fff;cursor:pointer;transition:all .3s}
+    .btn-outline:hover{background:#f5b042;color:#0a0c10}
+    .section-title{font-size:2.6rem;font-weight:700;margin-bottom:16px;letter-spacing:-0.02em}
+    .section-sub{font-size:1.2rem;color:#a0a8b5;max-width:600px}
+    .grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:32px}
+    .grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:28px}
+    .grid-4{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px}
+    .card-bg{background:#141821;border-radius:20px;padding:24px;border:1px solid #232a35;transition:all .3s}
+    .card-bg:hover{border-color:#f5b042;transform:translateY(-4px)}
+    /* NAV */
+    nav{display:flex;justify-content:space-between;align-items:center;padding:20px 0;border-bottom:1px solid rgba(255,255,255,0.06)}
+    .logo{font-size:1.8rem;font-weight:800;letter-spacing:-0.03em;display:flex;align-items:center;gap:10px}
+    .logo i{color:#f5b042;font-size:2rem}
+    .nav-links{display:flex;gap:32px;font-weight:500;color:#c8ced9}
+    .nav-links a:hover{color:#fff}
+    .nav-cta{display:flex;gap:16px;align-items:center}
+    /* HERO */
+    .hero{padding:60px 0 40px;text-align:center}
+    .hero h1{font-size:3.6rem;font-weight:800;line-height:1.1;margin-bottom:16px}
+    .hero h1 span{color:#f5b042}
+    .hero p{font-size:1.2rem;color:#a0a8b5;max-width:560px;margin:0 auto 30px}
+    .city-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:20px 0}
+    .city-btn{background:#1e2530;border:1px solid #2e3643;padding:10px 28px;border-radius:40px;font-weight:600;color:#c8ced9;cursor:pointer;transition:all .3s}
+    .city-btn:hover,.city-btn.active{background:#f5b042;color:#0a0c10;border-color:#f5b042}
+    /* HELP DESK */
+    .helpdesk{padding:60px 0}
+    .helpdesk .card{background:#141821;border-radius:20px;padding:28px;border:1px solid #232a35;text-align:center;transition:all .3s}
+    .helpdesk .card:hover{border-color:#f5b042;transform:translateY(-4px)}
+    .helpdesk .card i{font-size:2.4rem;color:#f5b042;margin-bottom:14px}
+    .helpdesk .card h4{font-size:1.2rem;margin-bottom:6px}
+    .helpdesk .card p{color:#a0a8b5;font-size:0.95rem}
+    .helpdesk .card .link{color:#f5b042;font-weight:600;display:inline-block;margin-top:12px}
+    /* UNIVERSITY GRID */
+    .universities{padding:60px 0;background:#0e121a}
+    .uni-card{background:#141821;border-radius:16px;padding:20px;border:1px solid #232a35;display:flex;flex-direction:column}
+    .uni-card .name{font-weight:700;font-size:1.1rem}
+    .uni-card .location{color:#8d96a5;font-size:0.9rem}
+    .uni-card .package{color:#f5b042;font-weight:700;font-size:1.1rem;margin:6px 0}
+    .uni-card .rating{color:#fbbf24;font-size:0.95rem}
+    .uni-card .course{background:#1e2530;padding:4px 12px;border-radius:40px;font-size:0.8rem;display:inline-block;margin-top:8px;align-self:flex-start}
+    /* APPLICATIONS */
+    .applications{padding:60px 0}
+    .app-card{background:#141821;border-radius:16px;padding:20px;border:1px solid #232a35}
+    .app-card .college{font-weight:700;font-size:1.1rem}
+    .app-card .loc{color:#8d96a5;font-size:0.9rem}
+    .app-card .rank{color:#fbbf24;font-size:0.9rem}
+    .app-card .pkg{color:#f5b042;font-weight:700;margin:6px 0}
+    .app-card .btn-sm{background:#f5b042;color:#0a0c10;padding:6px 18px;border-radius:40px;font-weight:600;font-size:0.85rem;display:inline-block;margin-top:10px;border:none;cursor:pointer}
+    /* TOP COLLEGES */
+    .topcolleges{padding:60px 0;background:#0e121a}
+    .top-card{background:#141821;border-radius:16px;padding:18px;border:1px solid #232a35;text-align:center}
+    .top-card .name{font-weight:700}
+    .top-card .loc{color:#8d96a5;font-size:0.85rem}
+    .top-card .rating{color:#fbbf24;font-size:1rem}
+    .top-card .pkg{color:#f5b042;font-weight:700;font-size:0.95rem}
+    /* EXAMS */
+    .exams{padding:60px 0}
+    .exam-table{width:100%;border-collapse:collapse;margin-top:20px}
+    .exam-table th{text-align:left;padding:14px 12px;background:#141821;color:#f5b042;font-weight:600;border-bottom:2px solid #232a35}
+    .exam-table td{padding:14px 12px;border-bottom:1px solid #1e2530;color:#c8ced9}
+    .exam-table tr:hover td{background:#141821}
+    /* FOOTER */
+    footer{padding:40px 0;border-top:1px solid rgba(255,255,255,0.05);color:#8d96a5;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px}
+    footer .socials{display:flex;gap:20px}
+    footer .socials a{font-size:1.4rem;color:#8d96a5;transition:color .3s}
+    footer .socials a:hover{color:#f5b042}
+    /* RESPONSIVE */
+    @media (max-width:768px){
+      .hero h1{font-size:2.2rem}
+      .nav-links{display:none}
+      .city-grid{gap:8px}
+      .city-btn{padding:8px 18px;font-size:0.9rem}
+      .section-title{font-size:2rem}
+      .exam-table{font-size:0.85rem}
+      .exam-table th,.exam-table td{padding:10px 8px}
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- NAV -->
+  <nav>
+    <div class="logo"><i class="fas fa-graduation-cap"></i> CareerMantra</div>
+    <div class="nav-links">
+      <a href="#">Universities</a>
+      <a href="#">Exams</a>
+      <a href="#">Scholarships</a>
+      <a href="#">Contact</a>
+    </div>
+    <div class="nav-cta">
+      <a href="#" class="btn-primary">Register Now</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <h1>Explore Colleges That <span>Fit You Best!</span></h1>
+    <p>Your personalized guide to finding the perfect university, scholarship, and career path.</p>
+    <div class="city-grid">
+      <button class="city-btn active">Pune</button>
+      <button class="city-btn">Mumbai</button>
+      <button class="city-btn">Delhi</button>
+      <button class="city-btn">Bangalore</button>
+      <button class="city-btn">Chennai</button>
+      <button class="city-btn">Hyderabad</button>
+      <button class="city-btn">Kolkata</button>
+      <button class="city-btn">Ahmedabad</button>
+      <button class="city-btn">Dehradun</button>
+    </div>
+  </section>
+
+  <!-- HELP DESK -->
+  <section class="helpdesk">
+    <h2 class="section-title">Student's Help Desk</h2>
+    <div class="grid-3">
+      <div class="card"><i class="fas fa-file-alt"></i><h4>Common Application Process</h4><p>Apply Multiple Colleges Using ...</p><a href="#" class="link">Register Now →</a></div>
+      <div class="card"><i class="fas fa-trophy"></i><h4>Scholarship Test</h4><p>Get upto 100% UG & PG Scholarship</p><a href="#" class="link">Register Now →</a></div>
+      <div class="card"><i class="fas fa-star"></i><h4>Campus Rockstar</h4><p>Earn More, Shine Brighter ...</p><a href="#" class="link">Register Now →</a></div>
+      <div class="card"><i class="fas fa-compass"></i><h4>College Predictor</h4><p>Your personalized guide to ...</p><a href="#" class="link">Register Now →</a></div>
+      <div class="card"><i class="fas fa-hand-holding-usd"></i><h4>Education Loan</h4><p>Empowering Dreams, Fueling ...</p><a href="#" class="link">Register Now →</a></div>
+      <div class="card"><i class="fas fa-redo-alt"></i><h4>Re-Admissions</h4><p>College readmission services ...</p><a href="#" class="link">Register Now →</a></div>
+    </div>
+  </section>
+
+  <!-- BEST PLACEMENT UNIVERSITIES -->
+  <section class="universities">
+    <h2 class="section-title">Best Placement Wise Universities</h2>
+    <div class="grid-2">
+      <div class="uni-card"><div class="name">Vidyashilp University (VU)</div><div class="location">Adity, Karnataka</div><div class="package">45 LPA Highest</div><div class="rating"><i class="fas fa-star"></i> 8.8 /10</div><span class="course">MBA</span></div>
+      <div class="uni-card"><div class="name">Graphic Era (Deemed Univ.)</div><div class="location">Dehra, Uttarakhand</div><div class="package">47.88 LPA Highest</div><div class="rating"><i class="fas fa-star"></i> 8.3 /10</div><span class="course">MBA</span></div>
+      <div class="uni-card"><div class="name">International Institute of Business</div><div class="location">Benga, Karnataka</div><div class="package">47 LPA Highest</div><div class="rating"><i class="fas fa-star"></i> 8.8 /10</div><span class="course">MBA</span></div>
+      <div class="uni-card"><div class="name">Bennett University</div><div class="location">Great, Uttar Pradesh</div><div class="package">1.2 CR Highest</div><div class="rating"><i class="fas fa-star"></i> 8.7 /10</div><span class="course">MBA</span></div>
+      <div class="uni-card"><div class="name">Sanjay Ghodawat University</div><div class="location">Kolha, Maharashtra</div><div class="package">15 LPA Highest</div><div class="rating"><i class="fas fa-star"></i> 7.8 /10</div><span class="course">MBA</span></div>
+      <div class="uni-card"><div class="name">Xavier School of Management</div><div class="location">Jamsh, Jharkhand</div><div class="package">1.1 CR Highest</div><div class="rating"><i class="fas fa-star"></i> 8.9 /10</div><span class="course">PGDM</span></div>
+      <div class="uni-card"><div class="name">Alliance University Bangalore</div><div class="location">Benga, Karnataka</div><div class="package">60.1 LPA Highest</div><div class="rating"><i class="fas fa-star"></i> 8.0 /10</div><span class="course">MBA</span></div>
+      <div class="uni-card"><div class="name">Lovely Professional University</div><div class="location">Jalan, Punjab</div><div class="package">2.5 CR Highest</div><div class="rating"><i class="fas fa-star"></i> 8.2 /10</div><span class="course">MBA</span></div>
+      <div class="uni-card"><div class="name">Chandigarh Group of Colleges</div><div class="location">Chand, Punjab</div><div class="package">53 LPA Highest</div><div class="rating"><i class="fas fa-star"></i> 8.5 /10</div><span class="course">MBA</span></div>
+      <div class="uni-card"><div class="name">I.T.S School of Management</div><div class="location">Ghazi, Uttar Pradesh</div><div class="package">30.86 LPA Highest</div><div class="rating"><i class="fas fa-star"></i> 8.0 /10</div><span class="course">MBA</span></div>
+      <div class="uni-card"><div class="name">Poddar International College</div><div class="location">Jaipu, Rajasthan</div><div class="package">24 LPA Highest</div><div class="rating"><i class="fas fa-star"></i> 9.2 /10</div><span class="course">MBA</span></div>
+      <div class="uni-card"><div class="name">ITS College Of Professional Studies</div><div class="location">Noida, Uttar Pradesh</div><div class="package">10 LPA Highest</div><div class="rating"><i class="fas fa-star"></i> 9.1 /10</div><span class="course">MBA</span></div>
+    </div>
+  </section>
+
+  <!-- APPLICATIONS OPEN -->
+  <section class="applications">
+    <h2 class="section-title">Applications Open For <span style="color:#f5b042;">2026 Batch</span></h2>
+    <div class="grid-2">
+      <div class="app-card"><div class="college">Alliance University Bangalore</div><div class="loc">Bengaluru, Karnataka</div><div class="rank">Ranked 36 for Overall by Outlook 2022</div><div class="pkg">Highest Package - 60.1 LPA</div><div>Course: MBA|PGDM</div><button class="btn-sm">Apply Now »</button></div>
+      <div class="app-card"><div class="college">Lovely Professional University</div><div class="loc">Jalandhar, Punjab</div><div class="rank">Ranked 27 in World University Rankings 2024</div><div class="pkg">Highest Package - 2.5 CR</div><div>Course: MBA|PGDM</div><button class="btn-sm">Apply Now »</button></div>
+      <div class="app-card"><div class="college">Pimpri Chinchwad University (PCU)</div><div class="loc">Pune, Maharashtra</div><div class="rank">Ranked 251 for B.Tech by NIRF 2022</div><div class="pkg">Highest Package - 61 LPA</div><div>Course: MBA|PGDM</div><button class="btn-sm">Apply Now »</button></div>
+      <div class="app-card"><div class="college">International Institute of Business Studies</div><div class="loc">Bengaluru, Karnataka</div><div class="rank">Ranked 204 for Overall by India Today 2022</div><div class="pkg">Highest Package - 47 LPA</div><div>Course: MBA|PGDM</div><button class="btn-sm">Apply Now »</button></div>
+      <div class="app-card"><div class="college">Bennett University</div><div class="loc">Greater Noida, Uttar Pradesh</div><div class="rank">B.Tech 52 out of 246 Top Private Colleges 2023</div><div class="pkg">Highest Package - 1.2 CR</div><div>Course: MBA|PGDM</div><button class="btn-sm">Apply Now »</button></div>
+      <div class="app-card"><div class="college">Chandigarh University</div><div class="loc">Chandigarh</div><div class="rank">Ranked 41 for Overall by Indiatoday Ranking</div><div class="pkg">Highest Package - 1.7 CR</div><div>Course: MBA|PGDM</div><button class="btn-sm">Apply Now »</button></div>
+    </div>
+  </section>
+
+  <!-- TOP COLLEGES -->
+  <section class="topcolleges">
+    <h2 class="section-title">Student Choice Colleges</h2>
+    <div class="grid-4">
+      <div class="top-card"><div class="name">Department of Management Studies</div><div class="loc">Delhi, Delhi</div><div class="rating"><i class="fas fa-star"></i> 8.7 /10</div><div class="pkg">40.11 LPA</div></div>
+      <div class="top-card"><div class="name">K R Mangalam University</div><div class="loc">Gurga, Haryana</div><div class="rating"><i class="fas fa-star"></i> 8.0 /10</div><div class="pkg">56.6 LPA</div></div>
+      <div class="top-card"><div class="name">Sharda University Greater Noida</div><div class="loc">Noida, Uttar Pradesh</div><div class="rating"><i class="fas fa-star"></i> 8.8 /10</div><div class="pkg">1.6 CR</div></div>
+      <div class="top-card"><div class="name">FMS Delhi</div><div class="loc">Delhi, Delhi</div><div class="rating"><i class="fas fa-star"></i> 8.9 /10</div><div class="pkg">1.23 CR</div></div>
+      <div class="top-card"><div class="name">IIM Ahmedabad</div><div class="loc">Ahmed, Gujarat</div><div class="rating"><i class="fas fa-star"></i> 9.1 /10</div><div class="pkg">1.46 CR</div></div>
+    </div>
+  </section>
+
+  <!-- UPCOMING EXAMS -->
+  <section class="exams">
+    <h2 class="section-title">Upcoming Exams</h2>
+    <div style="overflow-x:auto;">
+      <table class="exam-table">
+        <thead><tr><th>Exam Name</th><th>Application Date</th><th>Examination Date</th><th>Result</th></tr></thead>
+        <tbody>
+          <tr><td>SNAP Exam</td><td>2025-11-22</td><td>2025-12-08</td><td>2026-01-08</td></tr>
+          <tr><td>MICAT 2025</td><td>2025-01-11</td><td>2025-01-25</td><td>2025-04-15</td></tr>
+          <tr><td>NMAT 2025</td><td>2025-10-10</td><td>2025-12-05</td><td>2025-12-08</td></tr>
+          <tr><td>CMAT 2025</td><td>2025-04-18</td><td>2025-05-01</td><td>2025-06-05</td></tr>
+          <tr><td>ATMA 2025</td><td>2025-05-20</td><td>2025-06-01</td><td>2025-06-07</td></tr>
+          <tr><td>IBSAT 2025</td><td>2025-12-01</td><td>2025-12-27</td><td>2025-12-30</td></tr>
+          <tr><td>CAT 2025</td><td>2025-09-21</td><td>2025-11-30</td><td>2025-12-21</td></tr>
+          <tr><td>MAT 2025</td><td>2025-05-25</td><td>2025-05-31</td><td>2025-07-01</td></tr>
+          <tr><td>XAT 2025</td><td>2025-12-10</td><td>2026-01-05</td><td>2026-01-17</td></tr>
+          <tr><td>TISSNET MBA 2024</td><td>2024-02-14</td><td>2024-02-29</td><td>2024-03-29</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div>© 2026 CareerMantra. All rights reserved.</div>
+    <div class="socials">
+      <a href="#"><i class="fab fa-twitter"></i></a>
+      <a href="#"><i class="fab fa-linkedin-in"></i></a>
+      <a href="#"><i class="fab fa-facebook-f"></i></a>
+      <a href="#"><i class="fab fa-instagram"></i></a>
+    </div>
+  </footer>
+
+</div>
+
+<script>
+  // ======== CONFIG – REBRAND HERE ========
+  const CONFIG = {
+    brand: "CareerMantra",
+    primaryColor: "#f5b042",
+    secondaryColor: "#0a0c10",
+    tagline: "Explore Colleges That Fit You Best!"
+  };
+  // ========================================
+
+  // City selector toggle
+  document.querySelectorAll('.city-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+      document.querySelectorAll('.city-btn').forEach(b => b.classList.remove('active'));
+      this.classList.add('active');
+      // (Optional) filter logic can be added here
+    });
+  });
+
+  // Apply Now button alert
+  document.querySelectorAll('.btn-sm').forEach(btn => {
+    btn.addEventListener('click', function(e) {
+      e.preventDefault();
+      alert('Redirecting to application form...');
+    });
+  });
+
+  // Register Now links
+  document.querySelectorAll('.link').forEach(link => {
+    link.addEventListener('click', function(e) {
+      e.preventDefault();
+      alert('Registration form will open.');
+    });
+  });
+</script>
+
+</body>
+</html>
